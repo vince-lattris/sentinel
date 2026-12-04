@@ -1,0 +1,11 @@
+{
+  "name": "@sentinel/shared",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/local-request.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$staged" ] && exit 0
+
+echo "$staged" | tr '\n' '\0' | xargs -0 node_modules/.bin/secretlint --no-glob
+
+code=$(echo "$staged" | grep -E '\.(ts|mts|vue|js|mjs)$' || true)
+if [ -n "$code" ]; then
+  echo "$code" | tr '\n' '\0' | xargs -0 node_modules/.bin/oxlint --type-aware
+fi
+
+formattable=$(echo "$staged" | grep -E '\.(ts|mts|vue|js|mjs|json|css|html|md|yaml|yml)$' | grep -v -E '^(pnpm-lock.yaml|tools/pnpm/package-lock.json)$' || true)
+if [ -n "$formattable" ]; then
+  echo "$formattable" | tr '\n' '\0' | xargs -0 node_modules/.bin/oxfmt --check --no-error-on-unmatched-pattern
+fi
+
+if echo "$staged" | grep -q -E '\.vue$'; then
+  node scripts/lint-templates.ts
+fi

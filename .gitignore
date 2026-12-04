@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+data/
+.claude/
+.env*
+*.env
+*.pem
+*.key
+*.p12
+*.sqlite
+*.sqlite-*
+!*.example

@@ -1,0 +1,516 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "import", "node", "vue"],
+  "jsPlugins": ["./scripts/oxlint-plugin.ts"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "ignorePatterns": ["**/dist/**", "**/node_modules/**", "tools/**"],
+  "rules": {
+    "eqeqeq": ["error", "always"],
+    "no-console": "error",
+    "sentinel/max-params": "error",
+    "sentinel/max-injected-params": "warn",
+    "sentinel/yahoo-json-import": "error",
+    "sentinel/table-ownership": [
+      "error",
+      {
+        "owners": {
+          "database": ["schema_migrations"],
+          "categories": ["categories"],
+          "records": ["accounts", "transactions"],
+          "portfolio": [
+            "holdings",
+            "trades",
+            "prices",
+            "portfolio_snapshots",
+            "portfolio_snapshot_holdings",
+            "brokerage_accounts"
+          ],
+          "manual-values": ["manual_values"],
+          "preferences": ["preferences"],
+          "rules": ["rules"]
+        }
+      }
+    ],
+    "node/no-process-env": "error",
+    "no-restricted-globals": [
+      "error",
+      {
+        "name": "Date",
+        "message": "Read the time through the clock port."
+      },
+      {
+        "name": "fetch",
+        "message": "Send HTTP through the project's HTTP client."
+      },
+      {
+        "name": "localStorage",
+        "message": "A setting a person expects to keep lives on the server, never in browser storage."
+      },
+      {
+        "name": "sessionStorage",
+        "message": "A setting a person expects to keep lives on the server, never in browser storage."
+      }
+    ],
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/consistent-type-assertions": [
+      "error",
+      {
+        "assertionStyle": "never"
+      }
+    ],
+    "typescript/no-floating-promises": "error",
+    "typescript/no-unsafe-argument": "error",
+    "typescript/no-unsafe-assignment": "error",
+    "typescript/no-unsafe-call": "error",
+    "typescript/no-unsafe-member-access": "error",
+    "typescript/no-unsafe-return": "error",
+    "typescript/no-unsafe-type-assertion": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "typeorm",
+            "message": "Use the database module."
+          },
+          {
+            "name": "better-sqlite3",
+            "message": "Use the database module."
+          },
+          {
+            "name": "node:process",
+            "message": "Use the global process; process.env only in the config module."
+          },
+          {
+            "name": "process",
+            "message": "Use the global process; process.env only in the config module."
+          },
+          {
+            "name": "@nestjs/common",
+            "importNames": [
+              "BadGatewayException",
+              "BadRequestException",
+              "ConflictException",
+              "ForbiddenException",
+              "GatewayTimeoutException",
+              "GoneException",
+              "HttpException",
+              "HttpVersionNotSupportedException",
+              "ImATeapotException",
+              "InternalServerErrorException",
+              "MethodNotAllowedException",
+              "MisdirectedException",
+              "NotAcceptableException",
+              "NotFoundException",
+              "NotImplementedException",
+              "PayloadTooLargeException",
+              "PreconditionFailedException",
+              "RequestTimeoutException",
+              "ServiceUnavailableException",
+              "UnauthorizedException",
+              "UnprocessableEntityException",
+              "UnsupportedMediaTypeException"
+            ],
+            "message": "Throw an AppError with a declared code. Only platform code deals in HTTP exceptions."
+          }
+        ],
+        "patterns": [
+          {
+            "group": ["typeorm/*"],
+            "message": "Use the database module."
+          },
+          {
+            "group": ["**/database", "**/database/*"],
+            "message": "Only a repository reads or writes data."
+          },
+          {
+            "group": ["**/repository", "**/repository.js", "**/repository.ts"],
+            "message": "A module's data is reached through its index.ts, never its repository."
+          }
+        ]
+      }
+    ],
+    "typescript/no-extraneous-class": [
+      "error",
+      {
+        "allowWithDecorator": true
+      }
+    ],
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": ["reflect-metadata", "**/*.css"]
+      }
+    ],
+    "typescript/no-unsafe-class-instance-assignment": "off",
+    "no-restricted-properties": [
+      "error",
+      {
+        "object": "globalThis",
+        "property": "Date",
+        "message": "Read the time through the clock port."
+      },
+      {
+        "object": "globalThis",
+        "property": "fetch",
+        "message": "Send HTTP through the project's HTTP client."
+      },
+      {
+        "object": "globalThis",
+        "property": "process",
+        "message": "Use process directly; process.env only in the config module."
+      },
+      {
+        "object": "global",
+        "property": "Date",
+        "message": "Read the time through the clock port."
+      },
+      {
+        "object": "global",
+        "property": "fetch",
+        "message": "Send HTTP through the project's HTTP client."
+      },
+      {
+        "object": "global",
+        "property": "process",
+        "message": "Use process directly; process.env only in the config module."
+      },
+      {
+        "object": "window",
+        "property": "Date",
+        "message": "Read the time through the clock port."
+      },
+      {
+        "object": "window",
+        "property": "fetch",
+        "message": "Send HTTP through the project's HTTP client."
+      },
+      {
+        "object": "window",
+        "property": "process",
+        "message": "Use process directly; process.env only in the config module."
+      },
+      {
+        "object": "self",
+        "property": "Date",
+        "message": "Read the time through the clock port."
+      },
+      {
+        "object": "self",
+        "property": "fetch",
+        "message": "Send HTTP through the project's HTTP client."
+      },
+      {
+        "object": "self",
+        "property": "process",
+        "message": "Use process directly; process.env only in the config module."
+      },
+      {
+        "property": "localStorage",
+        "message": "A setting a person expects to keep lives on the server, never in browser storage."
+      },
+      {
+        "property": "sessionStorage",
+        "message": "A setting a person expects to keep lives on the server, never in browser storage."
+      },
+      {
+        "property": "innerHTML",
+        "message": "Raw HTML is banned; render text, or sanitise through the one sanitiser."
+      },
+      {
+        "property": "outerHTML",
+        "message": "Raw HTML is banned; render text, or sanitise through the one sanitiser."
+      },
+      {
+        "property": "insertAdjacentHTML",
+        "message": "Raw HTML is banned; render text, or sanitise through the one sanitiser."
+      },
+      {
+        "object": "document",
+        "property": "write",
+        "message": "Raw HTML is banned."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["server/src/adapters/yahoo/**"],
+      "rules": {
+        "sentinel/yahoo-json-import": "off"
+      }
+    },
+    {
+      "files": ["server/src/*/repository.ts", "server/src/app.module.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "typeorm",
+                "message": "Use the database module."
+              },
+              {
+                "name": "better-sqlite3",
+                "message": "Use the database module."
+              },
+              {
+                "name": "node:process",
+                "message": "Use the global process; process.env only in the config module."
+              },
+              {
+                "name": "process",
+                "message": "Use the global process; process.env only in the config module."
+              },
+              {
+                "name": "@nestjs/common",
+                "importNames": [
+                  "BadGatewayException",
+                  "BadRequestException",
+                  "ConflictException",
+                  "ForbiddenException",
+                  "GatewayTimeoutException",
+                  "GoneException",
+                  "HttpException",
+                  "HttpVersionNotSupportedException",
+                  "ImATeapotException",
+                  "InternalServerErrorException",
+                  "MethodNotAllowedException",
+                  "MisdirectedException",
+                  "NotAcceptableException",
+                  "NotFoundException",
+                  "NotImplementedException",
+                  "PayloadTooLargeException",
+                  "PreconditionFailedException",
+                  "RequestTimeoutException",
+                  "ServiceUnavailableException",
+                  "UnauthorizedException",
+                  "UnprocessableEntityException",
+                  "UnsupportedMediaTypeException"
+                ],
+                "message": "Throw an AppError with a declared code. Only platform code deals in HTTP exceptions."
+              }
+            ],
+            "patterns": [
+              {
+                "group": ["typeorm/*"],
+                "message": "Use the database module."
+              },
+              {
+                "group": ["**/repository", "**/repository.js", "**/repository.ts"],
+                "message": "A module's data is reached through its index.ts, never its repository."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["server/src/*/service.ts", "server/src/*/module.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "typeorm",
+                "message": "Use the database module."
+              },
+              {
+                "name": "better-sqlite3",
+                "message": "Use the database module."
+              },
+              {
+                "name": "node:process",
+                "message": "Use the global process; process.env only in the config module."
+              },
+              {
+                "name": "process",
+                "message": "Use the global process; process.env only in the config module."
+              },
+              {
+                "name": "@nestjs/common",
+                "importNames": [
+                  "BadGatewayException",
+                  "BadRequestException",
+                  "ConflictException",
+                  "ForbiddenException",
+                  "GatewayTimeoutException",
+                  "GoneException",
+                  "HttpException",
+                  "HttpVersionNotSupportedException",
+                  "ImATeapotException",
+                  "InternalServerErrorException",
+                  "MethodNotAllowedException",
+                  "MisdirectedException",
+                  "NotAcceptableException",
+                  "NotFoundException",
+                  "NotImplementedException",
+                  "PayloadTooLargeException",
+                  "PreconditionFailedException",
+                  "RequestTimeoutException",
+                  "ServiceUnavailableException",
+                  "UnauthorizedException",
+                  "UnprocessableEntityException",
+                  "UnsupportedMediaTypeException"
+                ],
+                "message": "Throw an AppError with a declared code. Only platform code deals in HTTP exceptions."
+              }
+            ],
+            "patterns": [
+              {
+                "group": ["typeorm/*"],
+                "message": "Use the database module."
+              },
+              {
+                "group": ["**/database", "**/database/*"],
+                "message": "Only a repository reads or writes data."
+              },
+              {
+                "group": [
+                  "**/repository",
+                  "**/repository.js",
+                  "**/repository.ts",
+                  "!./repository.js"
+                ],
+                "message": "A module's data is reached through its index.ts, never its repository."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["server/src/database/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@nestjs/common",
+                "importNames": [
+                  "BadGatewayException",
+                  "BadRequestException",
+                  "ConflictException",
+                  "ForbiddenException",
+                  "GatewayTimeoutException",
+                  "GoneException",
+                  "HttpException",
+                  "HttpVersionNotSupportedException",
+                  "ImATeapotException",
+                  "InternalServerErrorException",
+                  "MethodNotAllowedException",
+                  "MisdirectedException",
+                  "NotAcceptableException",
+                  "NotFoundException",
+                  "NotImplementedException",
+                  "PayloadTooLargeException",
+                  "PreconditionFailedException",
+                  "RequestTimeoutException",
+                  "ServiceUnavailableException",
+                  "UnauthorizedException",
+                  "UnprocessableEntityException",
+                  "UnsupportedMediaTypeException"
+                ],
+                "message": "Throw an AppError with a declared code. Only platform code deals in HTTP exceptions."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["server/src/platform/config.ts"],
+      "rules": {
+        "node/no-process-env": "off"
+      }
+    },
+    {
+      "files": ["server/src/adapters/system-clock/clock.ts"],
+      "rules": {
+        "no-restricted-globals": [
+          "error",
+          {
+            "name": "fetch",
+            "message": "Send HTTP through the project's HTTP client."
+          },
+          {
+            "name": "localStorage",
+            "message": "A setting a person expects to keep lives on the server, never in browser storage."
+          },
+          {
+            "name": "sessionStorage",
+            "message": "A setting a person expects to keep lives on the server, never in browser storage."
+          }
+        ]
+      }
+    },
+    {
+      "files": ["server/src/adapters/redbark/client.ts", "server/src/adapters/yahoo/client.ts"],
+      "rules": {
+        "no-restricted-globals": [
+          "error",
+          {
+            "name": "Date",
+            "message": "Read the time through the clock port."
+          },
+          {
+            "name": "localStorage",
+            "message": "A setting a person expects to keep lives on the server, never in browser storage."
+          },
+          {
+            "name": "sessionStorage",
+            "message": "A setting a person expects to keep lives on the server, never in browser storage."
+          }
+        ]
+      }
+    },
+    {
+      "files": ["server/src/platform/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "typeorm",
+                "message": "Use the database module."
+              },
+              {
+                "name": "better-sqlite3",
+                "message": "Use the database module."
+              },
+              {
+                "name": "node:process",
+                "message": "Use the global process; process.env only in the config module."
+              },
+              {
+                "name": "process",
+                "message": "Use the global process; process.env only in the config module."
+              }
+            ],
+            "patterns": [
+              {
+                "group": ["typeorm/*"],
+                "message": "Use the database module."
+              },
+              {
+                "group": ["**/database", "**/database/*"],
+                "message": "Only a repository reads or writes data."
+              },
+              {
+                "group": ["**/repository", "**/repository.js", "**/repository.ts"],
+                "message": "A module's data is reached through its index.ts, never its repository."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
