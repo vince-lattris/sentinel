@@ -28,7 +28,7 @@ Every root script reaches the pnpm that `npm start` installs, so a global pnpm i
 
 ## Before a merge
 
-- `npm run check` must pass before a merge. There is no CI on GitHub.
+- `npm run check` must pass before a merge. GitHub runs it on every pull request and on `main` (`.github/workflows/check.yml`), and `main` accepts a merge only when it passes.
 - It runs, in order: the frozen install, format, lint, typecheck, test, build, the secret scan, and `pnpm audit --audit-level high`. It stops at once if the install fails. Otherwise it runs every step, names each one that failed, and exits non-zero if any did.
 - The pre-commit hook runs the fast checks on staged files: the secret scan, lint and format.
 
